@@ -7,7 +7,8 @@ import {
   XCircle, Clock, LogOut, Check,
 } from "lucide-react";
 
-const API = (import.meta.env.VITE_API_URL || "http://localhost:8000/api").replace(/\/$/, "");
+const rawApi = (import.meta.env.VITE_API_URL || "http://localhost:8000/api").trim();
+const API = (/^https?:\/\//i.test(rawApi) ? rawApi : `https://${rawApi}`).replace(/\/$/, "");
 
 // ── Tipos ──────────────────────────────────────────────────
 interface Inscripcion {
