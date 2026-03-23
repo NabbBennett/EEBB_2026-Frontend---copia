@@ -39,7 +39,9 @@ export function useAuth() {
   const [loading, setLoading] = useState(true); // true al inicio para verificar sesión
 
   const rawApi = (import.meta.env.VITE_API_URL || "http://localhost:8000/api").trim();
-  const API = (/^https?:\/\//i.test(rawApi) ? rawApi : `https://${rawApi}`).replace(/\/$/, "");
+  const withProtocol = /^https?:\/\//i.test(rawApi) ? rawApi : `https://${rawApi}`;
+  const baseApi = withProtocol.replace(/\/$/, "");
+  const API = /\/api$/i.test(baseApi) ? baseApi : `${baseApi}/api`;
 
   // ── Leer usuario guardado al montar ──────────────────────
   useEffect(() => {
