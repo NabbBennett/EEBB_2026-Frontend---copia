@@ -142,6 +142,19 @@ export default function Dashboard() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+    const maxSizeBytes = 5 * 1024 * 1024; // 5 MB
+
+    if (!allowedTypes.includes(file.type)) {
+      setUploadError("Formato no permitido. Usa PDF, JPG o PNG.");
+      return;
+    }
+
+    if (file.size > maxSizeBytes) {
+      setUploadError("El archivo excede 5 MB.");
+      return;
+    }
+
     setUploading(true);
     setUploadError(null);
     setUploadSuccess(false);
@@ -156,8 +169,17 @@ export default function Dashboard() {
         headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
         body:    form,
       });
-      const data = await res.json();
-      if (!res.ok) { setUploadError(data.message || "Error al subir el archivo"); return; }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const backendFieldError = data?.errors?.ruta_comprobante?.[0];
+        setUploadError(
+          data?.error ||
+          data?.message ||
+          backendFieldError ||
+          "Error al subir el archivo"
+        );
+        return;
+      }
       setInscripcion(data.inscripcion);
       setUploadSuccess(true);
       setTimeout(() => setUploadSuccess(false), 4000);
