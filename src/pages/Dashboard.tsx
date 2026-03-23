@@ -7,6 +7,8 @@ import {
   XCircle, Clock, LogOut, Check,
 } from "lucide-react";
 
+const API = (import.meta.env.VITE_API_URL || "http://localhost:8000/api").replace(/\/$/, "");
+
 // ── Tipos ──────────────────────────────────────────────────
 interface Inscripcion {
   id: number;
@@ -146,7 +148,7 @@ export default function Dashboard() {
 
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:8000/api/mi-inscripcion", {
+      const res = await fetch(`${API}/mi-inscripcion`, {
         method:  "POST",
         headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
         body:    form,
@@ -181,7 +183,7 @@ export default function Dashboard() {
 
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:8000/api/trabajos", {
+      const res = await fetch(`${API}/trabajos`, {
         method:  "POST",
         headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
         body:    form,
